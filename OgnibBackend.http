@@ -1,0 +1,6 @@
+@OgnibBackend_HostAddress = http://localhost:5073
+
+GET {{OgnibBackend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

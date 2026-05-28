@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ognib Bingo - Consola de Administración y Simulación</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background glowing spots for aesthetic backdrop -->
+    <div class="glowing-bg-spot spot-1"></div>
+    <div class="glowing-bg-spot spot-2"></div>
+
+    <!-- PANTALLA DE INICIO DE SESIÓN -->
+    <div id="login-container" class="login-wrapper">
+        <div class="glass-card login-card">
+            <div class="brand-header">
+                <div class="brand-logo-glow">
+                    <i class="fa-solid fa-circle-dot logo-icon-spin"></i>
+                </div>
+                <h1>OGNIB BINGO</h1>
+                <p>Consola de Gestión y Simulación de Juego</p>
+            </div>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-username"><i class="fa-solid fa-user"></i> Usuario</label>
+                    <input type="text" id="login-username" placeholder="Nombre de usuario" required autocomplete="username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="login-password"><i class="fa-solid fa-lock"></i> Contraseña</label>
+                    <input type="password" id="login-password" placeholder="••••••••••••" required autocomplete="current-password">
+                </div>
+                
+                <div class="error-msg" id="login-error" style="display: none;">
+                    <i class="fa-solid fa-triangle-exclamation"></i> <span>Error de autenticación.</span>
+                </div>
+                
+                <button type="submit" id="btn-login" class="btn-primary">
+                    <span>Iniciar Sesión</span> <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                </button>
+            </form>
+            
+            <div class="login-footer">
+                <p class="seeding-tip"><i class="fa-solid fa-key text-accent"></i> Credenciales de Desarrollo:</p>
+                <div class="seed-credentials">
+                    <code>admin / 123adminog</code>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL (APPLICACIÓN) -->
+    <div id="app-container" class="app-wrapper" style="display: none;">
+        <!-- Cabecera de la Aplicación -->
+        <header class="main-header glass-card">
+            <div class="header-brand">
+                <i class="fa-solid fa-circle-dot text-accent"></i>
+                <h2>OGNIB <span>BINGO</span></h2>
+            </div>
+            
+            <div class="user-profile-badge">
+                <div class="user-avatar">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <div class="user-info">
+                    <h4 id="user-display-name">Administrador</h4>
+                    <span id="user-display-role" class="badge">Admin</span>
+                </div>
+                <div class="balance-wrapper">
+                    <span>Saldo</span>
+                    <h3 id="user-display-balance">0 ogcoins</h3>
+                </div>
+                <button id="btn-logout" class="btn-icon-danger" title="Cerrar Sesión">
+                    <i class="fa-solid fa-power-off"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Barra de Navegación del Dashboard -->
+        <nav class="dashboard-tabs glass-card">
+            <button class="tab-link active" data-tab="tab-dashboard">
+                <i class="fa-solid fa-chart-simple"></i> Panel Resumen
+            </button>
+            <button class="tab-link" data-tab="tab-rooms">
+                <i class="fa-solid fa-dice"></i> Gestión de Salas
+            </button>
+            <button class="tab-link" data-tab="tab-players">
+                <i class="fa-solid fa-users"></i> Jugadores
+            </button>
+            <button class="tab-link" data-tab="tab-simulator">
+                <i class="fa-solid fa-circle-play text-accent"></i> Simulador de Juego
+            </button>
+        </nav>
+
+        <!-- Contenido de las pestañas -->
+        <main class="tab-content-container">
+            <!-- PESTAÑA: PANEL RESUMEN -->
+            <section id="tab-dashboard" class="tab-pane active">
+                <div class="stats-grid">
+                    <div class="stat-card glass-card border-glow-blue">
+                        <div class="stat-icon-wrapper bg-blue">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Jugadores</h3>
+                            <h2 id="stat-total-players">0</h2>
+                            <p>Registrados en el sistema</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card glass-card border-glow-purple">
+                        <div class="stat-icon-wrapper bg-purple">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Salas Activas</h3>
+                            <h2 id="stat-total-rooms">0</h2>
+                            <p>En espera o en curso</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card glass-card border-glow-pink">
+                        <div class="stat-icon-wrapper bg-pink">
+                            <i class="fa-solid fa-sack-dollar"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Jackpot Acumulado</h3>
+                            <h2 id="stat-total-jackpot">0 ogcoins</h2>
+                            <p>Premios en juego en salas públicas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-details-grid">
+                    <div class="glass-card main-panel flex-column">
+                        <h3><i class="fa-solid fa-circle-info text-accent"></i> Estado de la Base de Datos</h3>
+                        <div class="system-status-list">
+                            <div class="status-item">
+                                <span class="status-label">Motor de base de datos</span>
+                                <span class="status-value"><span class="status-indicator online"></span> SQLite 3 (Activo)</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Ubicación física</span>
+                                <span class="status-value font-mono text-secondary">OgnibBackend/ognib_server.db</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Tablas inicializadas</span>
+                                <span class="status-value">Usuarios, Roles, Permisos, Partidas, TiposPartidas</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Seguridad de API</span>
+                                <span class="status-value"><i class="fa-solid fa-shield-halved text-success"></i> JWT Bearer Token</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card side-panel flex-column">
+                        <h3><i class="fa-solid fa-bolt text-accent"></i> Acceso Rápido</h3>
+                        <div class="quick-links">
+                            <button class="btn-quick-action" onclick="switchTab('tab-simulator')">
+                                <i class="fa-solid fa-play"></i> Simular Partida Ahora
+                            </button>
+                            <button class="btn-quick-action" onclick="switchTab('tab-rooms')">
+                                <i class="fa-solid fa-plus"></i> Crear Nueva Sala
+                            </button>
+                            <button class="btn-quick-action" id="btn-refresh-stats">
+                                <i class="fa-solid fa-arrows-rotate"></i> Recargar Datos
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PESTAÑA: GESTIÓN DE SALAS -->
+            <section id="tab-rooms" class="tab-pane">
+                <div class="rooms-split-layout">
+                    <!-- Formulario de Creación -->
+                    <div class="glass-card form-container">
+                        <h3><i class="fa-solid fa-plus-circle text-accent"></i> Crear Nueva Sala de Bingo</h3>
+                        <form id="create-room-form">
+                            <div class="form-group">
+                                <label for="room-name">Nombre de la Sala</label>
+                                <input type="text" id="room-name" placeholder="Ej. Bingo Súper Fortuna" required>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group flex-1">
+                                    <label for="room-ticket-price">Precio de Cartón (ogcoins)</label>
+                                    <input type="number" id="room-ticket-price" value="5" readonly required>
+                                </div>
+                                <div class="form-group flex-1">
+                                    <label for="room-initial-jackpot">Premio Inicial (ogcoins)</label>
+                                    <input type="number" id="room-initial-jackpot" step="1.00" min="1.00" value="100.00" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="room-type">Tipo de Sala</label>
+                                <select id="room-type" required>
+                                    <option value="Pública">Pública (Disponible para todos)</option>
+                                    <option value="Privada">Privada (Solo por invitación)</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary w-100">
+                                <i class="fa-solid fa-square-plus"></i> Crear Sala
+                            </button>
+                            <div class="form-tip" style="margin-top: 10px; font-size: 0.85rem; color: #a0aec0; text-align: center;">
+                                <i class="fa-solid fa-circle-info text-accent"></i> Crear una sala privada descontará 30 ogcoins.
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Listado de Salas -->
+                    <div class="rooms-list-container flex-column">
+                        <div class="section-header-inline">
+                            <h3><i class="fa-solid fa-list-check text-accent"></i> Salas Disponibles</h3>
+                            <button id="btn-refresh-rooms" class="btn-secondary btn-sm"><i class="fa-solid fa-arrows-rotate"></i> Actualizar</button>
+                        </div>
+                        <div id="rooms-grid" class="rooms-grid">
+                            <!-- Inyectado dinámicamente -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PESTAÑA: JUGADORES -->
+            <section id="tab-players" class="tab-pane">
+                <div class="glass-card players-container">
+                    <div class="section-header-inline">
+                        <h3><i class="fa-solid fa-users-gear text-accent"></i> Lista de Jugadores Registrados</h3>
+                        <button id="btn-refresh-players" class="btn-secondary btn-sm"><i class="fa-solid fa-arrows-rotate"></i> Actualizar</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="custom-table" id="players-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Usuario</th>
+                                    <th>Correo Electrónico</th>
+                                    <th>Saldo Disp.</th>
+                                    <th>Rol</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Inyectado dinámicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PESTAÑA: SIMULADOR DE JUEGO -->
+            <section id="tab-simulator" class="tab-pane">
+                <div class="simulator-layout">
+                    <!-- Configuración y ticket -->
+                    <div class="flex-column gap-15">
+                        <div class="glass-card">
+                            <h3><i class="fa-solid fa-gears text-accent"></i> Configurar Simulación</h3>
+                            <div class="form-group">
+                                <label for="sim-room-select">Seleccionar Sala</label>
+                                <select id="sim-room-select" class="form-control">
+                                    <option value="" disabled selected>-- Elige una Sala --</option>
+                                    <!-- Inyectado dinámicamente -->
+                                </select>
+                            </div>
+                            
+                            <div class="room-details-box" id="sim-room-details" style="display: none;">
+                                <div class="detail-row">
+                                    <span>Costo del Cartón:</span>
+                                    <strong id="sim-detail-price">0 ogcoins</strong>
+                                </div>
+                                <div class="detail-row">
+                                    <span>Jackpot Actual:</span>
+                                    <strong id="sim-detail-jackpot" class="text-success">0 ogcoins</strong>
+                                </div>
+                                <div class="detail-row">
+                                    <span>Estado de la Sala:</span>
+                                    <strong id="sim-detail-status">En Espera</strong>
+                                </div>
+                            </div>
+                            
+                            <button id="btn-buy-and-play" class="btn-success w-100" disabled>
+                                <i class="fa-solid fa-ticket"></i> Comprar Cartón y Jugar
+                            </button>
+                        </div>
+
+                        <!-- Cartón de Bingo Generado Visualmente -->
+                        <div class="glass-card ticket-container">
+                            <h3><i class="fa-solid fa-table-cells text-accent"></i> Tu Cartón de Bingo</h3>
+                            <div class="bingo-card" id="bingo-card-grid">
+                                <!-- Generado dinámicamente con números aleatorios -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- El Bolillero y Resultados -->
+                    <div class="glass-card flex-column align-center justify-center p-30 relative overflow-hidden">
+                        <h3><i class="fa-solid fa-circle-nodes text-accent"></i> Sorteo de Bolas</h3>
+                        
+                        <!-- Visual del bolillero de Bingo -->
+                        <div class="bingo-cage-wrapper">
+                            <div class="bingo-cage" id="bingo-cage">
+                                <!-- Pequeñas bolas de bingo rebotando animadas por CSS -->
+                                <div class="bingo-cage-ball ball-bg-1"></div>
+                                <div class="bingo-cage-ball ball-bg-2"></div>
+                                <div class="bingo-cage-ball ball-bg-3"></div>
+                                <div class="bingo-cage-ball ball-bg-4"></div>
+                                <div class="bingo-cage-ball ball-bg-5"></div>
+                                <div class="bingo-cage-inner-ring"></div>
+                            </div>
+                            <div class="bingo-cage-stand"></div>
+                        </div>
+
+                        <!-- Bolas que van saliendo cantadas -->
+                        <div class="drawn-balls-display">
+                            <div class="drawn-ball-slot">
+                                <div class="ball-placeholder">1</div>
+                                <div class="bingo-ball-result" id="ball-1">--</div>
+                            </div>
+                            <div class="drawn-ball-slot">
+                                <div class="ball-placeholder">2</div>
+                                <div class="bingo-ball-result" id="ball-2">--</div>
+                            </div>
+                            <div class="drawn-ball-slot">
+                                <div class="ball-placeholder">3</div>
+                                <div class="bingo-ball-result" id="ball-3">--</div>
+                            </div>
+                        </div>
+
+                        <!-- Pantalla / Cartel de resultado del juego -->
+                        <div id="game-result-banner" class="game-result-banner" style="display: none;">
+                            <div class="result-content animate-pop">
+                                <div id="result-icon-container" class="result-icon">
+                                    <i class="fa-solid fa-trophy"></i>
+                                </div>
+                                <h2 id="result-title">¡BINGO!</h2>
+                                <p id="result-message">Has ganado un premio de 100 ogcoins</p>
+                                <button id="btn-close-result" class="btn-primary btn-sm">Continuar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-bell"></i> <span id="toast-message">Mensaje de notificación</span>
+    </div>
+
+    <!-- Javascript Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
